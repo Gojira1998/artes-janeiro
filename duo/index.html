@@ -19,7 +19,7 @@ h1{font-size:clamp(28px,6vw,42px);line-height:1.1;font-weight:800;letter-spacing
 details{padding:12px 16px 0}summary{cursor:pointer;font-weight:700;padding:4px 0}.leg{white-space:pre-line;font-size:16px;margin-top:6px;overflow-wrap:anywhere}
 .ac{padding:14px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ac button{min-height:50px;border-radius:12px;font-weight:800;border:2px solid var(--p);background:#fff;padding:6px}
 .ac .a{background:var(--v);border-color:var(--v);color:#fff}
-.est{margin-top:12px;padding:14px 16px 16px;display:none;gap:12px;justify-content:space-between;align-items:center;font-weight:800}.est p{overflow-wrap:anywhere;white-space:pre-line}.est button{background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700;flex:none}
+.bx{display:inline-block;margin:12px 16px 0;font-weight:800;color:var(--p);padding:6px 0}.est{margin-top:12px;padding:14px 16px 16px;display:none;gap:12px;justify-content:space-between;align-items:center;font-weight:800}.est p{overflow-wrap:anywhere;white-space:pre-line}.est button{background:none;border:0;text-decoration:underline;min-height:44px;font-weight:700;flex:none}
 .k.ok .est,.k.mudar .est{display:flex}.k.ok .ac,.k.mudar .ac{display:none}.k.ok .est{background:#e6f3eb;color:#0d5231}.k.mudar .est{background:#fff1dc;color:#6b3d00}
 .cx{padding:0 16px 16px;display:none}.k.abre .cx{display:block}.k.abre .ac{display:none}.cx label{font-weight:700;display:block;padding:12px 0 6px}.cx textarea{width:100%;min-height:96px;border:2px solid var(--p);border-radius:12px;padding:11px;resize:vertical}
 .cx div{display:flex;gap:10px;margin-top:10px}.cx button{flex:1;min-height:48px;border-radius:12px;border:2px solid var(--p);background:#fff;font-weight:800}.cx .e{background:var(--p);color:#fff}
@@ -42,6 +42,7 @@ for(const i of I){const k=el('article','k '+i.tipo);k.id=i.id;const h=el('div','
  i.imgs.forEach((s,n)=>{const a=el('a');a.href=s.u;a.target='_blank';a.rel='noopener';const g=el('img');g.src=s.u;g.width=s.w;g.height=s.h;g.loading='lazy';g.alt=i.nome+(i.imgs.length>1?', tela '+(n+1):'');a.append(g);im.append(a)});
  k.append(h,im);if(i.imgs.length>1)k.append(el('p','dica','Carrossel de '+i.imgs.length+' telas. Arraste pro lado.'));
  if(i.leg&&i.tipo==='story')k.append(el('p','dica',i.leg));else if(i.leg){const d=el('details');d.append(el('summary','','Ver legenda'),el('div','leg',i.leg));k.append(d)}
+ if(i.baixar){const b=el('a','bx','Baixar a arte');b.href=i.baixar;b.download=i.baixar;k.append(b)}
  const ac=el('div','ac'),a=el('button','a','Aprovar'),m=el('button','','Pedir mudança');ac.append(a,m);
  const cx=el('div','cx'),lb=el('label','','O que você quer mudar?'),t=el('textarea');t.maxLength=800;t.id='t-'+i.id;lb.htmlFor=t.id;const d2=el('div'),x=el('button','','Voltar'),e=el('button','e','Enviar');d2.append(x,e);cx.append(lb,t,d2);
  const es=el('div','est'),p=el('p'),z=el('button','','Desfazer');es.append(p,z);k.append(ac,cx,es);
